@@ -1,3 +1,11 @@
+// Milestone messages and logic
+const MILESTONES = [
+  { score: 1, message: "First jug! Keep going!" },
+  { score: 5, message: "Great start! 5 collected." },
+  { score: 10, message: "Halfway there!" },
+  { score: 15, message: "Almost done!" }
+];
+let shownMilestones = new Set();
 // Confetti effect
 function launchConfetti() {
   const canvas = document.getElementById('confetti-canvas');
@@ -88,11 +96,19 @@ function resetGame() {
   // Hide modal if open
   const modal = document.getElementById('cw-modal');
   if (modal) modal.style.display = 'none';
+  // Reset milestone tracking
+  shownMilestones.clear();
   // Immediately start a new game
   startGame();
 }
 
 // Winning and losing messages
+
+// Sound effects
+const winSound = new Audio('superpuyofans1234-winner-game-sound-404167.mp3');
+const collectSound = new Audio('freesound_community-water-blup-sound-94679.mp3');
+const warningSound = new Audio('freesound_community-warning-sound-6686.mp3');
+
 const WIN_MESSAGES = [
   "Amazing! You quenched the quest!",
   "Victory! You're a water hero!",
@@ -117,17 +133,40 @@ function showEndMessage(isWin) {
   achievements.style.display = 'block';
 }
 // Game configuration and state variables
-const GOAL_CANS = 25;        // Total items needed to collect
-let currentCans = 0;         // Current number of items collected
+const DIFFICULTY_SETTINGS = {
+  easy:   { goal: 15, timer: 30, spawnRate: 900 },
+  normal: { goal: 20, timer: 25, spawnRate: 700 },
+  hard:   { goal: 25, timer: 20, spawnRate: 700 }
+};
+let selectedDifficulty = 'normal';
+let GOAL_CANS = DIFFICULTY_SETTINGS[selectedDifficulty].goal;
 let score = 0;               // Score: +1 per can clicked
 let gameActive = false;      // Tracks if game is currently running
-let spawnInterval;          // Holds the interval for spawning items
-let timer = 30;             // Timer in seconds
-let timerInterval;          // Interval for timer countdown
+let spawnInterval;           // Holds the interval for spawning items
+let timer = DIFFICULTY_SETTINGS[selectedDifficulty].timer; // Timer in seconds
+let timerInterval;           // Interval for timer countdown
+let spawnRate = DIFFICULTY_SETTINGS[selectedDifficulty].spawnRate;
 // Updates the timer display in the DOM
 function updateTimerDisplay() {
   document.getElementById('timer').textContent = timer;
 }
+
+// Update game instructions based on difficulty
+function updateInstructions() {
+  const instructions = document.querySelector('.game-instructions');
+  instructions.textContent = `Collect ${GOAL_CANS} jugs to win! (${selectedDifficulty.charAt(0).toUpperCase() + selectedDifficulty.slice(1)})`;
+  // Update the difficulty goals text
+  const goalsText = document.getElementById('difficulty-goals');
+  if (goalsText) {
+    goalsText.innerHTML =
+      `<b>Easy:</b> Collect 15 jugs in 30 seconds.<br>` +
+      `<b>Normal:</b> Collect 20 jugs in 25 seconds.<br>` +
+      `<b>Hard:</b> Collect 25 jugs in 20 seconds.`;
+  }
+}
+
+// Update game instructions and goals based on difficulty at load
+if (typeof updateInstructions === 'function') updateInstructions();
 
 // Creates the 3x3 game grid where items will appear
 function createGrid() {
@@ -173,6 +212,8 @@ function spawnWaterCan() {
       score++;
       updateScoreDisplay();
       can.parentElement.remove();
+      collectSound.currentTime = 0;
+      collectSound.play();
       // No immediate respawn; let interval handle it
     });
   }
@@ -190,6 +231,9 @@ function spawnWaterCan() {
         score = Math.max(0, score - 1);
         updateScoreDisplay();
         obstacle.parentElement.remove();
+        warningSound.currentTime = 0;
+        warningSound.play();
+        // Red flash effect
         // No immediate respawn; let interval handle it
       });
     }
@@ -199,6 +243,16 @@ function spawnWaterCan() {
 // Updates the score display in the DOM
 function updateScoreDisplay() {
   document.getElementById('current-cans').textContent = score;
+  // Check for milestones
+  for (const milestone of MILESTONES) {
+    if (score === milestone.score && !shownMilestones.has(milestone.score)) {
+      const achievements = document.getElementById('achievements');
+      achievements.textContent = milestone.message;
+      achievements.style.display = 'block';
+      shownMilestones.add(milestone.score);
+      break;
+    }
+  }
 }
 
 // Initializes and starts a new game
@@ -209,10 +263,13 @@ function startGame() {
   gameActive = true;
   createGrid(); // Set up the game grid
   score = 0;
+  GOAL_CANS = DIFFICULTY_SETTINGS[selectedDifficulty].goal;
+  timer = DIFFICULTY_SETTINGS[selectedDifficulty].timer;
+  spawnRate = DIFFICULTY_SETTINGS[selectedDifficulty].spawnRate;
   updateScoreDisplay();
-  timer = 30;
   updateTimerDisplay();
-  spawnInterval = setInterval(spawnWaterCan, 1000); // Spawn water cans every second
+  updateInstructions();
+  spawnInterval = setInterval(spawnWaterCan, spawnRate); // Spawn water cans based on difficulty
   timerInterval = setInterval(() => {
     timer--;
     updateTimerDisplay();
@@ -230,13 +287,31 @@ function endGame() {
   clearInterval(spawnInterval); // Stop spawning water cans
   clearInterval(timerInterval); // Stop the timer
 
-  // Show win/lose message
-  const isWin = score >= 20;
+  // Show win/lose message based on current difficulty's goal
+  const isWin = score >= GOAL_CANS;
   showEndMessage(isWin);
   if (isWin) {
     launchConfetti();
+    winSound.currentTime = 0;
+    winSound.play();
   }
 }
 
 // Set up click handler for the reset button
 document.getElementById('reset-game').addEventListener('click', resetGame);
+
+// Difficulty selector event
+const difficultySelect = document.getElementById('difficulty');
+if (difficultySelect) {
+  difficultySelect.addEventListener('change', (e) => {
+    selectedDifficulty = e.target.value;
+    GOAL_CANS = DIFFICULTY_SETTINGS[selectedDifficulty].goal;
+    timer = DIFFICULTY_SETTINGS[selectedDifficulty].timer;
+    spawnRate = DIFFICULTY_SETTINGS[selectedDifficulty].spawnRate;
+    updateInstructions();
+    resetGame();
+  });
+}
+
+// Update game instructions based on difficulty at load
+updateInstructions && updateInstructions();

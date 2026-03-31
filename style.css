@@ -1,3 +1,20 @@
+.obstacle-flash-visible {
+  background: #FFC907 !important;
+  transition: background 0.1s;
+}
+/* Red flash effect for obstacle click */
+.obstacle-shake {
+  animation: obstacleShake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+  border: 3px solid #ff2a2a !important;
+}
+
+@keyframes obstacleShake {
+  10%, 90% { transform: translateX(-8px); }
+  20%, 80% { transform: translateX(16px); }
+  30%, 50%, 70% { transform: translateX(-20px); }
+  40%, 60% { transform: translateX(20px); }
+  100% { transform: none; }
+}
 /* Confetti canvas overlay */
 .confetti-canvas {
   position: fixed;
@@ -127,6 +144,22 @@
   color: #fff;
   font-weight: bold;
   user-select: none;
+  will-change: transform, border;
+  transform: translateZ(0);
+}
+.obstacle-shake {
+  animation: obstacleShake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+  border: 4px solid #fff !important;
+  box-shadow: 0 0 0 6px #ff2a2a, 0 0 16px 8px #ff2a2a88;
+  background: #ff2a2a;
+}
+
+@keyframes obstacleShake {
+  10%, 90% { transform: translateX(-8px); }
+  20%, 80% { transform: translateX(16px); }
+  30%, 50%, 70% { transform: translateX(-20px); }
+  40%, 60% { transform: translateX(20px); }
+  100% { transform: none; }
 }
 /* Achievements styling */
 #achievements {
@@ -140,6 +173,12 @@
 
 /* Responsive Design */
 @media (max-width: 600px) {
+  body, .container, .cw-modal-content, .cw-info {
+    padding-bottom: 64px !important;
+    padding-top: 64px !important;
+    padding-left: 28px !important;
+    padding-right: 28px !important;
+  }
   .container {
     padding: 10px 2vw;
     border-radius: 8px;
@@ -150,6 +189,11 @@
   }
   .cw-logo {
     height: 32px;
+    max-width: 100%;
+    width: auto;
+    display: block;
+    margin: 0 auto;
+    box-sizing: border-box;
   }
   .game-grid {
     gap: 7px;
@@ -167,6 +211,23 @@
   .water-can-wrapper {
     width: 40px;
     height: 40px;
+  }
+}
+
+@media (max-width: 375px) {
+  body, .container, .cw-modal-content, .cw-info {
+    padding-bottom: 96px !important;
+    padding-top: 96px !important;
+    padding-left: 38px !important;
+    padding-right: 38px !important;
+  }
+  .cw-logo {
+    height: 22px !important;
+    max-width: 90px !important;
+    width: auto !important;
+    display: block;
+    margin: 0 auto;
+    box-sizing: border-box;
   }
 }
 
@@ -274,7 +335,7 @@ Fonts:
 }
 
 body {
-  font-family: 'Avenir', 'Proxima Nova', Arial, sans-serif;
+  font-family: 'Proxima Nova', Arial, sans-serif;
   margin: 0;
   padding: 0;
   background-color: #FFC907; /* Charity: water yellow */
