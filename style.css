@@ -1,0 +1,419 @@
+/* Confetti canvas overlay */
+.confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 2000;
+  display: none;
+}
+.cw-modal-start {
+  background: #2E9DF7;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 12px;
+  margin: 24px auto 0 auto;
+  display: block;
+  box-shadow: 0 2px 8px #2E9DF755;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.cw-modal-start:hover, .cw-modal-start:focus {
+  background: #FFC907;
+  color: #2E9DF7;
+  outline: none;
+}
+/* Charity: water info modal styles */
+.cw-modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(46, 157, 247, 0.18);
+  align-items: center;
+  justify-content: center;
+}
+.cw-modal-content {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 32px #2E9DF755;
+  padding: 36px 28px 28px 28px;
+  max-width: 420px;
+  width: 90vw;
+  text-align: center;
+  position: relative;
+}
+.cw-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  font-size: 2rem;
+  color: #2E9DF7;
+  cursor: pointer;
+  font-weight: bold;
+  transition: color 0.2s;
+}
+.cw-modal-close:hover, .cw-modal-close:focus {
+  color: #FFC907;
+}
+/* Reset button and charity: water info styles */
+#reset-game {
+  background: #FFC907;
+  color: #2E9DF7;
+  font-size: 1.1rem;
+  font-weight: bold;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 12px;
+  margin: 16px auto 0 auto;
+  display: block;
+  box-shadow: 0 2px 8px #FFC90755;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+#reset-game:hover, #reset-game:focus {
+  background: #2E9DF7;
+  color: #fff;
+  outline: none;
+}
+.cw-info {
+  margin: 32px auto 0 auto;
+  max-width: 500px;
+  text-align: center;
+}
+.cw-explanation {
+  font-size: 1.1rem;
+  color: #2E9DF7;
+  margin-bottom: 10px;
+}
+.cw-learn-more {
+  font-size: 1rem;
+  color: #159A48;
+}
+.cw-link {
+  color: #2E9DF7;
+  text-decoration: underline;
+  font-weight: bold;
+  transition: color 0.2s;
+}
+.cw-link:hover, .cw-link:focus {
+  color: #FFC907;
+}
+/* Obstacle can styling */
+.obstacle-can {
+  width: 100%;
+  height: 100%;
+  background: #F5402C;
+  border-radius: 50%;
+  border: 2px solid #F5402C;
+  box-shadow: 0 2px 8px #F5402C55;
+  background-image: none;
+  cursor: pointer;
+  animation: popUp 0.5s cubic-bezier(0.17, 0.67, 0.34, 2);
+  transform-origin: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  color: #fff;
+  font-weight: bold;
+  user-select: none;
+}
+/* Achievements styling */
+#achievements {
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin: 18px 0 0 0;
+  color: #FF902A;
+  min-height: 32px;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .container {
+    padding: 10px 2vw;
+    border-radius: 8px;
+  }
+  h1 {
+    font-size: 1.2rem;
+    gap: 8px;
+  }
+  .cw-logo {
+    height: 32px;
+  }
+  .game-grid {
+    gap: 7px;
+    padding: 4px;
+    max-width: 98vw;
+    min-width: 0;
+    width: 100%;
+  }
+  .grid-cell {
+    border-radius: 6px;
+    border-width: 1.5px;
+    min-width: 0;
+    width: 100%;
+  }
+  .water-can-wrapper {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.water-can, .obstacle-can {
+  width: 120px;
+  height: 120px;
+  min-width: 60px;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.obstacle-can {
+  font-size: 3.2rem;
+}
+
+.water-can {
+  background-image: url('img/water-can-transparent.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  border-radius: 50%;
+  background-color: #2E9DF7;
+  border: 2px solid #2E9DF7;
+  box-shadow: 0 2px 8px #2E9DF755;
+  cursor: pointer;
+  animation: popUp 0.5s cubic-bezier(0.17, 0.67, 0.34, 2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  min-width: 32px;
+  min-height: 32px;
+}
+
+button {
+  background: #2E9DF7;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 12px;
+  margin: 24px auto 0 auto;
+  display: block;
+  box-shadow: 0 2px 8px #2E9DF755;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+button:hover, button:focus {
+  background: #FFC907;
+  color: #2E9DF7;
+  outline: none;
+}
+  #achievements {
+    font-size: 1rem;
+    min-height: 24px;
+  }
+  .stats {
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .container {
+    padding: 2px 1vw;
+  }
+  .game-grid {
+    gap: 3px;
+    padding: 2px;
+  }
+  .water-can-wrapper {
+    width: 28px;
+    height: 28px;
+  }
+  .water-can, .obstacle-can {
+    font-size: 0.8rem;
+  }
+}
+/* Charity: water Brand Colors & Fonts
+
+Primary Colors:
+- Yellow:     #FFC907
+- Blue:       #2E9DF7
+
+Secondary Colors:
+- Light Blue: #8BD1CB
+- Green:      #4FCB53
+- Orange:     #FF902A
+- Red:        #F5402C
+- Dark Green: #159A48
+- Pink:       #F16061
+
+Fonts:
+- Proxima Nova
+- Avenir
+
+*/
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Avenir', 'Proxima Nova', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #FFC907; /* Charity: water yellow */
+  color: #2E9DF7; /* Charity: water blue for text */
+}
+
+.container {
+  max-width: 750px;
+  margin: 40px auto;
+  background-color: #fff;
+  padding: 32px 16px;
+  border-radius: 16px;
+  box-shadow: 0 2px 16px rgba(46, 157, 247, 0.08);
+  border: 3px solid #2E9DF7;
+}
+
+.header-logo-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.cw-logo {
+  height: 48px;
+  margin-bottom: 6px;
+  display: block;
+}
+.game-title {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #2E9DF7; /* Charity: water blue */
+  text-align: center;
+  text-shadow: 0 2px 8px #fff, 0 1px 0 #fff, 0 0px 2px #fff;
+}
+
+.game-instructions {
+  font-size: 1.1rem;
+  margin-bottom: 28px;
+  text-align: center;
+  color: #2E9DF7;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  margin-bottom: 28px;
+  background-color: #8BD1CB;
+  padding: 12px 0;
+  border-radius: 10px;
+  border: 2px solid #2E9DF7;
+}
+
+.stats p {
+  margin: 0 10px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #159A48;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 0 auto;
+  max-width: 500px;
+  background: #FFC90722;
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.grid-cell {
+  background-color: #fff;
+  border-radius: 10px;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #FFC907;
+}
+
+.water-can-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  @media (max-width: 600px) {
+    .container {
+      padding: 10px 2vw;
+      border-radius: 8px;
+    }
+    .game-title {
+      font-size: 1.2rem;
+      color: #2E9DF7;
+      text-shadow: 0 2px 8px #fff, 0 1px 0 #fff, 0 0px 2px #fff;
+    }
+    .cw-logo {
+      height: 32px;
+    }
+    .game-grid {
+      gap: 7px;
+      padding: 4px;
+      max-width: 98vw;
+      min-width: 0;
+      width: 100%;
+    }
+    .grid-cell {
+      border-radius: 6px;
+      border-width: 1.5px;
+      min-width: 0;
+      width: 100%;
+    }
+    .water-can-wrapper {
+      width: 40px;
+      height: 40px;
+    }
+    .water-can, .obstacle-can {
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      font-size: 1.2rem;
+    }
+    button {
+      padding: 10px 12px;
+      font-size: 1rem;
+      border-radius: 7px;
+    }
+    #achievements {
+      font-size: 1rem;
+      min-height: 24px;
+    }
+    .stats {
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 0;
+    }
+  }
